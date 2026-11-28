@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Lost and Found Portal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="logo" href="index.html">Campus Lost & Found</a>
+      <nav>
+        <a href="#items">Browse Items</a>
+        <a href="#report">Report Item</a>
+        <a href="#account">Account</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="small-heading">SAI UNIVERSITY</p>
+      <h1>Lost something? Found something?</h1>
+      <p>Report items and help campus belongings find their owners.</p>
+      <a class="button" href="#report">Report an Item</a>
+    </section>
+
+    <section id="items" class="section">
+      <h2>Recently Reported Items</h2>
+      <form id="searchForm" class="search-row">
+        <input id="keyword" type="text" placeholder="Search item name">
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+          <option>Electronics</option><option>Books</option><option> ID Card</option>
+          <option>Clothing</option><option>Accessories</option><option>Other</option>
+        </select>
+        <input id="locationFilter" type="text" placeholder="Location">
+        <select id="typeFilter">
+          <option value="">Lost and Found</option>
+          <option value="lost">Lost</option><option value="found">Found</option>
+        </select>
+        <select id="sortFilter">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+      <p id="itemsMessage" class="message"></p>
+      <div id="itemsList" class="items-grid"></div>
+    </section>
+
+    <section id="account" class="section two-columns">
+      <div class="panel">
+        <h2>Create Account</h2>
+        <form id="registerForm">
+          <label>Name<input name="name" required></label>
+          <label>Email<input name="email" type="email" required></label>
+          <label>Password<input name="password" type="password" minlength="6" required></label>
+          <button type="submit">Register</button>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label>Email<input name="email" type="email" required></label>
+          <label>Password<input name="password" type="password" required></label>
+          <button type="submit">Login</button>
+        </form>
+        <button id="logoutButton" class="button secondary" type="button">Logout</button>
+        <p id="accountMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section id="report" class="section panel">
+      <h2>Report a Lost or Found Item</h2>
+      <p class="hint">Log in before submitting a report. Image URL is optional.</p>
+      <form id="reportForm" class="form-grid">
+        <label>Item name<input name="itemName" required></label>
+        <label>Category
+          <select name="category" required>
+            <option value="">Choose category</option>
+            <option>Electronics</option><option>Books</option><option>ID Card</option>
+            <option>Clothing</option><option>Accessories</option><option>Other</option>
+          </select>
+        </label>
+        <label>Location<input name="location" required placeholder="Example: Library"></label>
+        <label>Date<input name="itemDate" type="date" required></label>
+        <label>Listing type
+          <select name="listingType" required>
+            <option value="">Choose type</option><option value="lost">Lost</option><option value="found">Found</option>
+          </select>
+        </label>
+        <label>Image URL (optional)<input name="imageUrl" type="url" placeholder="https://..."></label>
+        <label class="full-width">Description<textarea name="description" rows="3" required></textarea></label>
+        <button type="submit">Submit Report</button>
+      </form>
+      <p id="reportMessage" class="message"></p>
+    </section>
+
+    <section id="dashboard" class="section panel">
+      <h2>My Dashboard</h2>
+      <p class="hint">Your reports and claims appear here after login.</p>
+      <button id="loadDashboard" type="button">Load My Dashboard</button>
+      <div id="dashboardContent"></div>
+    </section>
+
+    <section id="admin" class="section panel">
+      <h2>Admin Dashboard</h2>
+      <p class="hint">Admin account required.</p>
+      <button id="loadAdmin" type="button">Load Admin Summary</button>
+      <div id="adminContent"></div>
+    </section>
+  </main>
+
+  <footer><p>Campus Lost and Found Portal | Web Technology Project</p></footer>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
